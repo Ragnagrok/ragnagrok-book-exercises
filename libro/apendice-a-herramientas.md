@@ -381,8 +381,8 @@ quien sea el que escribi처 el c처digo. La configuraci처n de la secci처n A.4 est�
 Code y Codex; con otro agente, el `AGENTS.md` sigue sirviendo (casi todos lo leen), y las
 prohibiciones hay que buscarlas en su documentaci처n.
 
-El repositorio de ejercicios para el lector (<https://github.com/Ragnagrok/programar-taller>) ya trae
-el `AGENTS.md`, el `.claude/settings.json` y el hook de la secci처n A.4.
+El repositorio de ejercicios para el lector, <https://github.com/Ragnagrok/ragnagrok-book-exercises>,
+ya trae el `AGENTS.md`, el `.claude/settings.json` y el hook de la secci처n A.4.
 
 ## Referencias
 

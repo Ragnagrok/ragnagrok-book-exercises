@@ -119,14 +119,14 @@ cosas en la misma ventana.
 
 ### El repositorio de ejercicios
 
-Todo el código del libro, Rune y los ejercicios están en el **repositorio de ejercicios
-del libro**, en <https://github.com/Ragnagrok/programar-taller>. Un **repositorio** es una carpeta cuyo historial de cambios guarda
-git (lo vas a ver en la sección 3.6). Para trabajar, lo bajás a tu computadora, entrás a la carpeta
-e instalás lo que necesita:
+Todo el código del libro, Rune y los ejercicios están en el **repositorio de ejercicios del
+libro**, en <https://github.com/Ragnagrok/ragnagrok-book-exercises>. Un **repositorio** es una
+carpeta cuyo historial de cambios guarda git (lo vas a ver en la sección 3.6). Para trabajar, lo
+bajás a tu computadora, entrás a la carpeta e instalás lo que necesita:
 
 ```sh
-git clone https://github.com/Ragnagrok/programar-taller.git
-cd programar-taller
+git clone https://github.com/Ragnagrok/ragnagrok-book-exercises.git
+cd ragnagrok-book-exercises
 pnpm install
 ```
 
