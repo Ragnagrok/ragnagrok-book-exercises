@@ -1,0 +1,22 @@
+{
+  "name": "programar-cuando-el-codigo-lo-escribe-otro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "tsx interactivo/scripts/empaquetar.ts",
+    "test": "vitest run",
+    "judge": "vitest run --config vitest.ejercicios.config.ts",
+    "judge:agent": "tsx interactivo/scripts/judge-one.ts --which=agent",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint --max-warnings 0 ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "eslint": "10.13.0",
+    "fast-check": "4.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.2",
+    "vitest": "5.0.5"
+  }
+}

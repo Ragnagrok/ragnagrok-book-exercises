@@ -1,0 +1,8 @@
+import { sell, newCard, type Card } from "./card.ts";
+
+/** Reads the cards sold at a branch from the JSON its till exports. */
+export function importSales(text: string): Card[] {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rows: any = JSON.parse(text);
+  return rows.map((row: { cents: number }) => sell(newCard, row.cents));
+}

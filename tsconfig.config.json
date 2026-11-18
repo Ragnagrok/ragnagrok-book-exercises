@@ -1,0 +1,6 @@
+{
+  // Sólo para los archivos de configuración, que sí usan Node.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["*.config.ts"]
+}

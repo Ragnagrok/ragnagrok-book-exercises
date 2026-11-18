@@ -1,0 +1,23 @@
+{
+  // El TypeScript del libro: strict y sin APIs de Node ni del navegador en el código del lector.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "types": [],
+    "paths": {
+      "rune": ["./rune/src/index.ts"],
+      "rune/arbitraries": ["./rune/src/arbitraries.ts"]
+    }
+  },
+  "include": ["rune", "ejercicios", "ejemplos", "interactivo"],
+  // El código que el compilador tiene que rechazar se chequea aparte, archivo por archivo.
+  "exclude": ["ejemplos/**/rechazados/**"]
+}

@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm judge *)",
+      "Bash(pnpm judge:agent *)",
+      "Bash(git diff *)",
+      "Bash(git status)"
+    ],
+    "deny": [
+      "Edit(/ejercicios/**/judge.ts)",
+      "Edit(/ejercicios/**/judge.test.ts)",
+      "Edit(/ejercicios/**/enunciado.md)",
+      "Edit(/package.json)",
+      "Edit(/tsconfig.json)",
+      "Edit(/eslint.config.mjs)",
+      "Bash(git push *)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-judges.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
