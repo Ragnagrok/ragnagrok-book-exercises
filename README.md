@@ -1,8 +1,8 @@
 # Programar cuando el código lo escribe otro · el taller
 
 El repositorio de ejercicios del libro *Programar cuando el código lo escribe otro*, de Federico
-Sawady O'Connor (Ragnagrok). El libro se lee en https://book.ragnagrok.com; el capítulo 3 explica
-cómo usar esta carpeta.
+Sawady O'Connor y Pablo E. “Fidel” Martínez López (Ragnagrok). El libro se lee en
+https://book.ragnagrok.com; el capítulo 3 explica cómo usar esta carpeta.
 
 ```sh
 pnpm install   # baja las herramientas

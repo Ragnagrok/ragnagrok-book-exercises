@@ -16,6 +16,10 @@ escribir recorridos que recuerdan mientras avanzan, usando **variables**; vas a 
 **acumulador** con sus tres decisiones (dónde empieza, cómo se actualiza, cuándo se lee); y vas a
 reconocer los errores que hacen que una cuenta salga bien en los ejemplos y mal en el resto.
 
+~~~viñeta
+   cells --> 4         total --> 12         howMany --> 2
+~~~
+
 ## 11.1. Lo que el cursor no puede recordar
 
 Supongamos el pedido: “describí cuántas marcas rojas hay en la fila del cursor”. El esquema de
@@ -27,6 +31,8 @@ Una solución sería dejar escrita la cuenta en la grilla: ir poniendo marcas en
 se hace, pero ensucia la grilla, y la grilla es lo que el programa tiene que describir. Lo que hace
 falta es otra cosa: un lugar del **programa**, no del mundo, donde guardar un valor que cambia
 mientras el programa avanza.
+
+---
 
 Ese lugar es una **variable**.
 
@@ -161,6 +167,17 @@ elemento antes del ciclo, y “procesar” acá es contarlo. Al empezar, el curs
 celda, y esa celda cuenta. Cada vuelta del ciclo pasa a la siguiente y la cuenta. Si la fila tiene
 una sola celda, el ciclo no da ninguna vuelta y la respuesta es 1, que es lo correcto.
 
+~~~dibujo El acumulador de `rowWidth` en una fila de cuatro celdas. Empieza en 1 porque la primera celda ya está contada; cada vuelta pasa a la siguiente y la suma. Se lee al final: 4.
+        antes del   vuelta    vuelta    vuelta
+          ciclo       1         2         3
+
+          .---.     .---.     .---.     .---.
+celda     | 0 | --> | 1 | --> | 2 | --> | 3 |
+          '---'     '---'     '---'     '---'
+
+cells       1         2         3         4
+~~~
+
 Todo acumulador obliga a tomar tres decisiones, y las tres se pueden equivocar por separado:
 
 1. **Dónde empieza**: el valor inicial, que corresponde a haber procesado sólo el primer elemento
@@ -217,6 +234,21 @@ adentro del `while`, y el `return` está afuera. Pero el problema más profundo 
 compilador lo dejara pasar, el programa estaría mal: cada vuelta del ciclo vuelve a ejecutar
 `let total = 0`, que crea una variable nueva con valor 0. La cuenta empezaría de cero en cada
 celda.
+
+~~~dibujo El alcance de `total` es la caja del `while`. El `return` está en la caja de afuera, donde ese nombre no existe.
+.-- function countBlues -------------------------.
+|                                                |
+|   c.goToEdge("west");                          |
+|   .-- while ------------------------------.    |
+|   |   let total = 0;                      |    |
+|   |   total = total + c.count("blue");    |    |
+|   |   c.move("east");                     |    |
+|   '---------------------------------------'    |
+|        ^ total existe sólo en esta caja        |
+|                                                |
+|   return total;    <-- acá no hay ningún total |
+'------------------------------------------------'
+~~~
 
 **Un acumulador se declara antes del ciclo, porque tiene que sobrevivir a todas sus vueltas.** El
 compilador te avisa en este caso, pero hay versiones del mismo error que no detecta: por ejemplo,

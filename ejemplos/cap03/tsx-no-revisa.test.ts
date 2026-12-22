@@ -10,6 +10,9 @@ import { expect, test } from "vitest";
 import { codeInBook, outputInBook } from "../libro.ts";
 
 const chapter = "03-el-taller.md";
+// Each test launches a program apart. Alone they take about a second, but when every test runs
+// at once (./check.sh) tsc can take twenty, past vitest's five.
+const programApart = 60_000;
 const bin = (name: string) => fileURLToPath(new URL(`../../node_modules/.bin/${name}`, import.meta.url));
 
 function written(): string {
@@ -23,10 +26,10 @@ test("tsc rejects the program", () => {
   const r = spawnSync(bin("tsc"), ["--noEmit", "--strict", "--target", "es2022", "--module", "nodenext", written()], { encoding: "utf8" });
   expect(r.status).not.toBe(0);
   expect(r.stdout).toContain("TS2322");
-});
+}, programApart);
 
 test("tsx runs it anyway", () => {
   const r = spawnSync(bin("tsx"), [written()], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
   expect(r.status).toBe(0);
   expect(r.stdout.trimEnd()).toBe(outputInBook(chapter, "corre-igual"));
-});
+}, programApart);
